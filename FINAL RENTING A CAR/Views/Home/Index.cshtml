@@ -1,0 +1,79 @@
+﻿@model List<FINAL_RENTING_A_CAR.Models.Car>
+
+<div class="container py-5">
+    <div class="row mb-4 shadow-sm p-3 bg-white rounded align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold text-primary">🚗 Araç Filomuz</h2>
+            <p class="text-muted">Senin için en uygun aracı seç, hemen yola çık.</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-info text-dark p-2">Aktif Kullanıcı: @ViewBag.Username</span>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var car in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 transition-hover">
+                    <img src="https://via.placeholder.com/300x180?text=@car.Brand" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">@car.Brand @car.Model</h5>
+                            <span class="badge @(car.IsAvailable ? "bg-success" : "bg-danger")">
+                                @(car.IsAvailable ? "Müsait" : "Kirada")
+                            </span>
+                        </div>
+                        <p class="text-muted small">@car.Transmission | @car.FuelType</p>
+                        
+                        <div class="bg-light p-2 rounded mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Günlük:</span>
+                                <span class="fw-bold">@car.DailyPrice TL</span>
+                            </div>
+                            <div class="d-flex justify-content-between text-secondary small">
+                                <span>Depozito:</span>
+                                <span>@car.DepositPrice TL</span>
+                            </div>
+                        </div>
+
+                        @if (car.IsAvailable)
+                        {
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#rentModal-@car.Id">
+                                Tarih Seç ve Kirala
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="rentModal-@car.Id" tabindex="-1">
+                <div class="modal-dialog">
+                    <form action="/Home/Rent" method="post" class="modal-content">
+                        <input type="hidden" name="carId" value="@car.Id" />
+                        <div class="modal-header">
+                            <h5 class="modal-title">@car.Brand @car.Model Kirala</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Alış Tarihi</label>
+                                <input type="date" name="startDate" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">İade Tarihi</label>
+                                <input type="date" name="endDate" class="form-control" required />
+                            </div>
+                            <div class="alert alert-info small">
+                                * Toplam tutara <b>@car.DepositPrice TL</b> depozito eklenecektir.
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-success w-100">Kiralama İşlemini Onayla</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>

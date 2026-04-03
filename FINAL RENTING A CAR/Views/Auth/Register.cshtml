@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+<div class="container mt-5">
+    <h2>Yeni Kayıt</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    
+    <form method="post" action="/Auth/Register">
+        <div class="mb-3">
+            <label>Kullanıcı Adı Seçin</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Şifre Belirleyin</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-success">Kayıt Ol</button>
+        <a href="/Auth/Login" class="btn btn-link">Zaten Üyeyim</a>
+    </form>
+</div>

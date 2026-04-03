@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">🛠️ Yönetim Paneli Özeti</h2>
+
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h5>Toplam Kazanç</h5>
+                    <h2 class="fw-bold">@ViewBag.TotalEarnings TL</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h5>Kiradaki Araçlar</h5>
+                    <h2 class="fw-bold">@ViewBag.RentedCarCount Adet</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body">
+                    <h5>Kayıtlı Üye</h5>
+                    <h2 class="fw-bold">@ViewBag.TotalUsers Kişi</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-dark text-white">Son Kiralama İşlemleri</div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Müşteri</th>
+                        <th>Tarih Aralığı</th>
+                        <th>Toplam Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rental in FINAL_RENTING_A_CAR.Models.DataStore.Rentals)
+                    {
+                        <tr>
+                            <td>@rental.Username</td>
+                            <td>@rental.StartDate.ToShortDateString() - @rental.EndDate.ToShortDateString()</td>
+                            <td>@rental.TotalPrice TL</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

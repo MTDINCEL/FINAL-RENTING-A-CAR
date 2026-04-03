@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<div class="container mt-5">
+    <h2>Sisteme Giriş Yap</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+    
+    <form method="post" action="/Auth/Login">
+        <div class="mb-3">
+            <label>Kullanıcı Adı</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Şifre</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Giriş</button>
+        <a href="/Auth/Register" class="btn btn-link">Üye Değil Misin? Kayıt Ol</a>
+    </form>
+</div>
